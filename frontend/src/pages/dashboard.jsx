@@ -6,7 +6,7 @@ function Dashboard(){
 const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
 
-  
+  let categories=[]
 
   const filteredBooks = books.filter((book) => {
     const matchesSearch = book.title
@@ -22,7 +22,7 @@ const [search, setSearch] = useState("");
   useEffect(async ()=>{
     const fetchBooks= await axios.get();
     books.push(...fetchBooks.data.book)
-    const categories = [
+   categories = [
         "All",
         ...new Set(books.map((book) => book.category)),
       ];
