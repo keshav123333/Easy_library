@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import axios from "axios";
 const books = []
 
-function Dashboard(){
+function Dashboard({perpage=10}) {
 const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
 
@@ -31,8 +32,8 @@ const [search, setSearch] = useState("");
 
   })
 
-  const openBook = (pdf) => {
-    window.open(pdf, "_blank");
+  const openBook = (book) => {
+     
   };
 
   return (
@@ -46,7 +47,7 @@ const [search, setSearch] = useState("");
       <section className="library">
 
         <div className="library-top">
-          <h2>My Books</h2>
+          <h2>Books</h2>
 
           <input
             type="text"
@@ -71,10 +72,10 @@ const [search, setSearch] = useState("");
         <div className="book-grid">
 
           {filteredBooks.map((book) => (
-            <div
+            <Link
               className="book-card"
               key={book.id}
-              onClick={() => openBook(book.pdf)}
+              to={`/book/${book.id}`}
             >
               <img
                 src={book.cover}
@@ -84,8 +85,8 @@ const [search, setSearch] = useState("");
               <h3>{book.title}</h3>
               <p>{book.author}</p>
 
-              <button>Read Book</button>
-            </div>
+             
+            </Link>
           ))}
 
         </div>

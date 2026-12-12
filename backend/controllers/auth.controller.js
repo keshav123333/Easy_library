@@ -31,6 +31,7 @@ async function registerUser(req,res){
     })
     const token=jwt.sign({
         id:user._id,
+        username: username,
          
         role:user.role
     },process.env.JWT_SECRET,{
@@ -72,6 +73,7 @@ async function LoginUser(req,res){
     }
     const token=jwt.sign({
         id:user._id,
+        username: user.username,
         role:user.role
     },process.env.JWT_SECRET,{
         expiresIn:"1d"
@@ -83,6 +85,8 @@ async function LoginUser(req,res){
     res.status(200).json({
         success:true,
         message:"User logged in successfully",
+        username:user.username,
+        role:user.role
     })
 
 }
